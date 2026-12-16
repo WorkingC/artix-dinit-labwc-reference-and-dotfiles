@@ -60,14 +60,14 @@ On the third line, where you see button 1, that is my left mouse button. But in 
 I'm going to take this slow and guide you through setting up a basic profile of hotkeys in sxhkd before getting into the per-application setup. You saw my reference above from the keys in xev to what they are in Piper. Make another reference sheet, but this time it's what you want those event keys to reference:
 ```
 # Browser Layout
-# button12 > space 
-# button6 > left
-# button7 > right
-# button8 > PgDn
-# button9 > PgUp
-# button10 > Screenshot
-# button11 > DoubleClick
-# button15 > kill sxhkd
+# task > space 
+# wheel left > left
+# wheel right > right
+# extra > End
+# side > Home
+# forward > Screenshot
+# back > Double Click  
+# unknown > "We can't do anything with this"
 ```
 
 Okay, now that I know what I want to do, I need to add my mousebinds to rc.xml. Set up some static binds with wtype. 
@@ -80,8 +80,8 @@ Okay, now that I know what I want to do, I need to add my mousebinds to rc.xml. 
       <mousebind button="Extra" action="Press"><action name="Execute" command="wtype -k Home" /></mousebind>
       <mousebind button="Side" action="Press"><action name="Execute" command="wtype -k End" /></mousebind>
       <mousebind button="Task" action="Press"><action name="Execute" command="wtype -k Space" /></mousebind>
-      <mousebind button="Forward" action="Press"><action name="Execute" command="" /></mousebind>
-      <mousebind button="Back" action="Press"><action name="Execute" command="" /></mousebind>
+      <mousebind button="Forward" action="Press"><action name="Execute" command="grim -g "$(slurp -b '#00000088')" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png" /></mousebind>
+      <mousebind button="Back" action="Press"><action name="Execute" command="wlrctl pointer click && sleep 0.1 && wlrctl pointer click" /></mousebind>
   </context>
 </mouse>
 ```
