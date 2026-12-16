@@ -219,6 +219,14 @@ ratbagctl screaming-acouchy profile active set 4
 notify-send -t 750 "Mouse Profile Set"
 ```
 
+## Quirks
+So, wtype doesn't send modifier keys with the keys you press, like you'd expect a similar solution using xdotool to do. This is to do with the way wtype works - it's sending input from a virtual device without reference to your physical keyboard or any key states. To get around this, you'll have to manually duplicate every mousebind and add the modifier to it in rc.xml. 
+
+<img width="885" height="607" alt="rc.xml" src="https://github.com/user-attachments/assets/714aca15-bd07-4c5c-a916-a1ace23fbbec" />
+<img width="940" height="1055" alt="wlr-mouse-button.sh" src="https://github.com/user-attachments/assets/c2dba711-f0e4-4394-9008-223e1fe3dca8" />
+
+The screenshots provided show it as a work in progress. I'm only adding the necessary mousebinds and cases in rc.xml and wlr-mouse-button.sh as I need them and no sooner. Do and use only what you need. 
+
 ## Reference
 https://labwc.github.io/labwc-config.5.html#mouse
 https://gitlab.com/nokun/gestures/-/wikis/xdotool-list-of-key-codes
