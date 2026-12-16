@@ -195,9 +195,9 @@ case "$identifier" in
         default_action
         ;;
 esac
-
+```
+```
 # ~/.config/labwc/rc.xml
-
 <mouse>
   <context name="Frame">
 	  # Per-Application Mouse Bindings. 
