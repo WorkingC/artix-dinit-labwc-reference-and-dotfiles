@@ -27,7 +27,7 @@ sfwbar, needs hella tweaking to be comfortable.
 
 ## Steam
 ### Steam Input fix.
-	git clone https://aur.archlinux.org/extest.git cd extest makepkg -si
+	git clone https://aur.archlinux.org/extest.git cd extest && makepkg -si
 
 Make a shell script. You'll launch steam with this instead of the standard steam command line or desktop app.
 
