@@ -12,10 +12,19 @@
 ## Screenshots
 	sudo pacman -S grim 
 ### rc.xml
+Screenshot the whole environment, Screenshot selection. 
 ```
  # Screenshot
 <keybind key="Print"><action name="Execute" command="sh -c 'grim ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'" /></keybind>
 <keybind key="C-Print"><action name="Execute" command="sh -c 'grim -g &quot;$(slurp -b &quot;#00000088&quot;)&quot; ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'" /></keybind>
+```
+If you want that second command in a readadble format:
+```
+grim -g "$(slurp -b '#00000088')" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png
+```
+Select a screenshot, copy it to clipboard:
+```
+grim -g "$(slurp -b '#00000088')" - | tee ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy
 ```
 ## App Launcher
 rofi? ehhh...
