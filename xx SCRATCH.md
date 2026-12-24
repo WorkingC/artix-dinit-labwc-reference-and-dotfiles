@@ -4,7 +4,7 @@
 	sudo pacman -S labwc wlr-randr swaybg dunst
 
 ## utilities
-	sudo pacman -S wl-clipboard clipit
+	sudo pacman -S wl-clipboard clipit wlopm
 	
 ## media utilities
 	sudo pacman -S playerctl mpv-mpris
@@ -75,4 +75,9 @@ https://github.com/marzeq/wlcrosshair/tree/dev
 ```
 # set Nemo as the file browser
 xdg-mime default nemo.desktop inode/directory
+```
+```
+# Toggle Blank Screens
+wlopm --toggle 'HDMI-A-1' --toggle 'DP-1' --toggle 'DP-2' 
+wlopm --toggle '*'
 ```
