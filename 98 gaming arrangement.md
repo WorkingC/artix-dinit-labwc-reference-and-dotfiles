@@ -81,4 +81,4 @@ Unpack the whole folder into:
 Restart Steam, and then it'll appear as an option in a game's properies under the Compatibility tab. Or, you can go to Steam preferences and set it there for all games. 
 
 ## Steam Input fix.
-labwc is a Wayland display server, not an X display server. In practical terms, this means that one of the functions that Steam Input relies upon to function is unavailable 
+labwc is a Wayland display server, not an X display server. In practical terms, this means that you won't be able to send mouse movement through Steam Input. This is a problem if you use Mouse-to-Gyro or any mouse region on your controller's trackpad.
