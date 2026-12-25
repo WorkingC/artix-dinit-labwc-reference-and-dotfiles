@@ -2,7 +2,7 @@
 Alright, there is a lot of ground to cover here. What's gonna follow is a set of instructions for installing Steam, gamescope, gamemode, and libextest. I'm also running on the assumption that you know how to pull packages from the AUR. 
 
 ## Prerequisites
-# First, you'll need to enable the lib32 repository in pacman.conf
+First, you'll need to enable the lib32 repository in pacman.conf
 ```
 sudo nano /etc/pacman.conf
 ```
