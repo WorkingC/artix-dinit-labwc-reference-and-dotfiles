@@ -113,13 +113,13 @@ wlr-randr --output DP-2 --mode 1920x1080@74.973000 --pos 3840,0 --adaptive-sync 
 ```
 # rc.xml
 <keyboard>
-	<keybind key="W-Z">
-      <action name="Raise" />
-      <action name="SetDecorations" decorations="none" forceSSD="no" />
-      <action name="Unmaximize" />
-      <action name="ResizeTo" width="5760" height="1080" />
-      <action name="MoveTo" x="0" y="0" />
-    </keybind>
+  <keybind key="W-Z">
+    <action name="Raise" />
+    <action name="SetDecorations" decorations="none" forceSSD="no" />
+    <action name="Unmaximize" />
+    <action name="ResizeTo" width="5760" height="1080" />
+    <action name="MoveTo" x="0" y="0" />
+  </keybind>
 </keyboard>
 ```
 ```
