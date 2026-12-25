@@ -20,7 +20,7 @@ sudo pacman -S steam gamemode gamescope
 ```
 
 ## Gamescope
-Open a terminal, send this command
+Open a terminal, send this command:
 ```
 gamescope -w 1920 -h 1080 -W 1920 -H 1080 -r 60 -f --force-grab-cursor --display-index=0
 # Launches gamescope
@@ -81,4 +81,56 @@ Unpack the whole folder into:
 Restart Steam, and then it'll appear as an option in a game's properies under the Compatibility tab. Or, you can go to Steam preferences and set it there for all games. 
 
 ## Steam Input fix.
-labwc is a Wayland display server, not an X display server. In practical terms, this means that you won't be able to send mouse movement through Steam Input. This is a problem if you use Mouse-to-Gyro or any mouse region on your controller's trackpad.
+labwc is a Wayland display server, not an X display server. In practical terms, this means that you won't be able to send mouse movement through Steam Input. This is a problem if you use Mouse-to-Gyro or any mouse region on your controller's trackpad. The fix is [extest](https://github.com/Supreeeme/extest). 
+```
+yay -S extest
+```
+Add your user to the input group: 
+```
+sudo usermod -a -G input <your username>
+```
+Exit Steam. The yay package installs extest to /lib/libextest.so. Run steam from the command line with:
+```
+LD_PRELOAD=/lib/libextest.so steam
+```
+You can also save that as a quick launch script for use in autostart:
+```
+#!/bin/bash
+steam-extest.sh
+LD_PRELOAD=/lib/libextest.so steam -silent %U
+```
+## Gaming Across Spanned Monitors
+What gamescope does is create a virtual compositor for a single window, acting internally as an isolated display. When an application is sent to that display, it appears as a window. To configure this in labwc, we'll need wlr-randr and a set of keybinds in rc.xml. Your monitor arrange can be put in autostart or put in its own shell script. 
+
+The example given here will be for a set of 1080p monitors running at 120hrz each, for a spanned resolution of 5760x1080.
+```
+# Monitor Arrange
+wlr-randr --output HDMI-A-1 --mode 1920x1080@74.973000 --pos 0,0 --adaptive-sync disabled --scale 1
+wlr-randr --output DP-1 --mode 1920x1080@74.973000 --pos 1920,0 --adaptive-sync disabled --scale 1
+ --preferred 
+wlr-randr --output DP-2 --mode 1920x1080@74.973000 --pos 3840,0 --adaptive-sync disabled --scale 1
+```
+```
+# rc.xml
+<keyboard>
+	<keybind key="W-Z">
+      <action name="Raise" />
+      <action name="SetDecorations" decorations="none" forceSSD="no" />
+      <action name="Unmaximize" />
+      <action name="ResizeTo" width="5760" height="1080" />
+      <action name="MoveTo" x="0" y="0" />
+    </keybind>
+</keyboard>
+```
+```
+# gamescope
+gamescope -w 5760 -h 1080 -W 5760 -H 1080 -r 117 -b
+```
+
+Run a game out of Steam with the DISPLAY= variable set in the Launch Options. Wait for the game window to appear, then press Super (Windows Key) + Z. This key ensures that when the gamescope window appears, it has no window borders or titlebar, and it is moved to the left monitor in the span. 
+
+Note the -r 117. We've set the refresh rate of the spanned window 3 frames below the 3 monitors. This gives the monitors time to keep up with frame pacing and should help avoid any tearing or judders. 
+
+### Bezel Compensation
+
+### Supersampling (Kind of)
