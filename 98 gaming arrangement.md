@@ -105,10 +105,10 @@ What gamescope does is create a virtual compositor for a single window, acting i
 The example given here will be for a set of 1080p monitors running at 120hrz each, for a spanned resolution of 5760x1080.
 ```
 # Monitor Arrange
-wlr-randr --output HDMI-A-1 --mode 1920x1080@74.973000 --pos 0,0 --adaptive-sync disabled --scale 1
-wlr-randr --output DP-1 --mode 1920x1080@74.973000 --pos 1920,0 --adaptive-sync disabled --scale 1
+wlr-randr --output HDMI-A-1 --mode 1920x1080 --pos 0,0 --adaptive-sync disabled --scale 1
+wlr-randr --output DP-1 --mode 1920x1080 --pos 1920,0 --adaptive-sync disabled --scale 1
  --preferred 
-wlr-randr --output DP-2 --mode 1920x1080@74.973000 --pos 3840,0 --adaptive-sync disabled --scale 1
+wlr-randr --output DP-2 --mode 1920x1080 --pos 3840,0 --adaptive-sync disabled --scale 1
 ```
 ```
 # rc.xml
