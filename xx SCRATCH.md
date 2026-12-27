@@ -81,3 +81,8 @@ xdg-mime default nemo.desktop inode/directory
 wlopm --toggle 'HDMI-A-1' --toggle 'DP-1' --toggle 'DP-2' 
 wlopm --toggle '*'
 ```
+```
+# Setup a bluelight filter.
+sudo pacman -S wlsunset
+wlsunset -t 4800 -T 6500 -S 08:00 -s 20:00 -d 1800 
+```
